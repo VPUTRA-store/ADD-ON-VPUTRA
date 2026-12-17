@@ -429,25 +429,25 @@
     }
 
     .help-avatar-box {
-      width: 68px;
-      height: 76px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+  width: 78px;
+  height: 86px;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 
-    .help-avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+.help-avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 
     .help-avatar-fallback {
       font-size: 26px;
@@ -476,7 +476,7 @@
       <div class="header-top">
         <!-- Ganti gambar banner/header di folder yang sama, misal: banner.jpg -->
         <div class="site-img-wrap" id="headerImgBox">
-          <img src="banner.jpg" alt="ADD-ON MCPE VPUTRA" onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='block';" />
+          <img src="logi.png" alt="ADD-ON MCPE VPUTRA" onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='block';" />
           <span id="headerFallback" style="display:none;">VP</span>
         </div>
 
@@ -493,11 +493,7 @@
   id="topMediaBox"
   style="text-decoration:none;"
 >
-  <img
-    src="banner-animasi.gif"
-    alt="Animasi Add-on MCPE"
-    onerror="this.style.display='none'; document.getElementById('topMediaFallback').style.display='block';"
-  />
+  <video src="games.mp4" autoplay loop muted playsinline></video>
   <div class="top-media-placeholder" id="topMediaFallback" style="display:none;">
     Area Video / GIF Gerak<br />(taruh file di folder yang sama)
   </div>
@@ -553,7 +549,7 @@
       </span>
     </a>
 
-    <a
+        <a
       class="help-widget"
       href="https://link-saran-bantuan-kamu"
       target="_blank"
@@ -561,9 +557,8 @@
     >
       <span class="help-bubble">SARAN&amp;BANTUAN KLIK DISINI</span>
       <span class="help-avatar-box">
-        <!-- Ganti karakter.png dengan file gambar karakter kamu sendiri jika ada -->
         <img
-          src="karakter.png"
+          src="1792843187464.png"
           alt="Saran & Bantuan"
           onerror="this.style.display='none'; document.getElementById('helpAvatarFallback').style.display='block';"
         />
@@ -578,7 +573,17 @@
     // Taruh file gambar di folder yang sama dengan index.html (misal: addon1.jpg)
     // Ganti linkDownload dengan link unduhan kamu sendiri
     // =========================================================================
-    const addonsData = [];
+          const addonsData = [
+      {
+        nama: "Villager News 1.0 Sub Indo",
+        kategori: "Alat&fitur",
+        versi: "1.0",
+        ukuran: "-",
+        deskripsi: "Add-on Villager News versi 1.0 dengan terjemahan Sub Indo.",
+        gambar: "",
+        linkDownload: "Villager News 1.0 Sub Indo 1.0.mcpack"
+      }
+    ];
 
     const categories = ["Semua", "Shader", "Alat&fitur", "Mob & Hewan", "Dekorasi", "Survival", "kendaraan", "struktur"];
     let selectedCategory = "Semua";
@@ -663,7 +668,7 @@
                   <div class="addon-meta">Ukuran: ${ukuran}</div>
                 </div>
               </div>
-              <a class="btn-download" href="${link}" target="_blank" rel="noopener noreferrer">Unduh</a>
+              <a class="btn-download" href="${link}" download>Unduh</a>
             </article>
           `;
         })
