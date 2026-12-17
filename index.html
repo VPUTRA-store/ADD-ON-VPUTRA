@@ -485,17 +485,23 @@
         <!-- Untuk GIF: pakai <img src="nama-file.gif" alt="Promo" />        -->
         <!-- Untuk Video: pakai <video src="nama-file.mp4" autoplay loop muted playsinline></video> -->
         <!-- =============================================================== -->
-        <div class="top-media-box" id="topMediaBox">
-          <img
-            src="banner-animasi.gif"
-            alt="Animasi Add-on MCPE"
-            onerror="this.style.display='none'; document.getElementById('topMediaFallback').style.display='block';"
-          />
-          <div class="top-media-placeholder" id="topMediaFallback" style="display:none;">
-            Area Video / GIF Gerak<br />(taruh file di folder yang sama)
-          </div>
-        </div>
-      </div>
+        <a
+  href="https://vputra-store.github.io/VPUTRA-STORE/"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="top-media-box"
+  id="topMediaBox"
+  style="text-decoration:none;"
+>
+  <img
+    src="banner-animasi.gif"
+    alt="Animasi Add-on MCPE"
+    onerror="this.style.display='none'; document.getElementById('topMediaFallback').style.display='block';"
+  />
+  <div class="top-media-placeholder" id="topMediaFallback" style="display:none;">
+    Area Video / GIF Gerak<br />(taruh file di folder yang sama)
+  </div>
+</a>
 
       <div class="header-title-block">
         <h1>ADD-ON MCPE VPUTRA</h1>
@@ -528,11 +534,10 @@
   <!-- Tombol Gulir Atas-Bawah, Discord, dan Saran & Bantuan -->
   <div class="floating-stack">
     <button type="button" class="scroll-btn" id="scrollToggleBtn" title="Gulir ke Bawah" aria-label="Gulir ke Bawah">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <polyline points="6 9 12 15 18 9"></polyline>
-  </svg>
-</button>
-
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
 
     <a
       class="discord-row"
@@ -666,12 +671,13 @@
     }
 
     scrollToggleBtn.addEventListener("click", () => {
-  window.scrollBy({ top: 650, behavior: "smooth" });
-});
+      window.scrollBy({ top: 650, behavior: "smooth" });
+    });
 
-    
     searchInputEl.addEventListener("input", (e) => {
       searchQuery = e.target.value;
+      renderAddons();
+    });
 
     renderCategories();
     renderAddons();
