@@ -35,6 +35,14 @@
       line-height: 1.5;
     }
 
+    body.detail-open {
+      overflow: hidden;
+    }
+
+    body.detail-open .floating-stack {
+      display: none;
+    }
+
     .container {
       max-width: 860px;
       margin: 0 auto;
@@ -46,7 +54,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
@@ -161,6 +169,31 @@
       background: var(--blue-soft);
     }
 
+    /* Kotak peringatan di area kotak merah */
+    .warning-box {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #92400e;
+      text-align: center;
+      line-height: 1.45;
+      letter-spacing: 0.2px;
+    }
+
+    .warning-link {
+      color: var(--blue-main);
+      text-decoration: underline;
+      font-weight: 900;
+    }
+
+    .warning-link:hover {
+      color: var(--blue-hover);
+    }
+
     .controls {
       display: flex;
       flex-direction: column;
@@ -229,10 +262,16 @@
       border-radius: 14px;
       padding: 12px 14px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
     }
 
     .addon-card:hover {
       border-color: var(--blue-main);
+    }
+
+    .addon-card:active {
+      transform: scale(0.99);
     }
 
     .addon-left {
@@ -307,19 +346,21 @@
       margin-top: 4px;
     }
 
-    .btn-download {
+    .btn-view {
       background: var(--blue-main);
       color: #ffffff;
-      text-decoration: none;
+      border: none;
       font-weight: 700;
       font-size: 13px;
       padding: 10px 18px;
       border-radius: 10px;
       white-space: nowrap;
       flex-shrink: 0;
+      text-align: center;
+      cursor: pointer;
     }
 
-    .btn-download:hover {
+    .btn-view:hover {
       background: var(--blue-hover);
     }
 
@@ -429,29 +470,201 @@
     }
 
     .help-avatar-box {
-  width: 78px;
-  height: 86px;
-  border-radius: 0;
-  overflow: visible;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
+      width: 78px;
+      height: 86px;
+      border-radius: 0;
+      overflow: visible;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-.help-avatar-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
+    .help-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
 
     .help-avatar-fallback {
       font-size: 26px;
       line-height: 1;
+    }
+
+    /* =========================================================================
+       HALAMAN DETAIL ADD-ON FULL-SCREEN (BUKAN JENDELA NGAMBANG)
+       ========================================================================= */
+    .detail-page {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-page);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .detail-page.open {
+      display: flex;
+    }
+
+    .detail-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-back-btn {
+      background: var(--blue-soft);
+      color: var(--blue-main);
+      border: 1.5px solid var(--blue-main);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .detail-topbar-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-inner {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      background: #0f172a;
+      width: 100%;
+      height: min(56vw, 390px);
+      min-height: 240px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .detail-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    .detail-slide {
+      min-width: 100%;
+      height: 100%;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slider-hint {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-main);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .detail-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .detail-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .detail-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    .detail-info-row {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .detail-info-label {
+      font-weight: 800;
+      color: var(--text-muted);
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+
+    .detail-info-val {
+      color: var(--blue-main);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .detail-download-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--blue-main);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      margin-top: 4px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.25);
+    }
+
+    .detail-download-btn:hover {
+      background: var(--blue-hover);
     }
 
     @media (max-width: 600px) {
@@ -460,12 +673,16 @@
         align-items: stretch;
       }
 
-      .btn-download {
+      .btn-view {
         text-align: center;
       }
 
       .top-media-box {
         height: 84px;
+      }
+
+      .detail-title {
+        font-size: 21px;
       }
     }
   </style>
@@ -486,22 +703,23 @@
         <!-- Untuk Video: pakai <video src="nama-file.mp4" autoplay loop muted playsinline></video> -->
         <!-- =============================================================== -->
         <a
-  href="https://vputra-store.github.io/VPUTRA_STORE/"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="top-media-box"
-  id="topMediaBox"
-  style="text-decoration:none;"
->
-  <video src="games.mp4" autoplay loop muted playsinline></video>
-  <div class="top-media-placeholder" id="topMediaFallback" style="display:none;">
-    Area Video / GIF Gerak<br />(taruh file di folder yang sama)
-  </div>
-</a>
+          href="https://vputra-store.github.io/VPUTRA_STORE/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="top-media-box"
+          id="topMediaBox"
+          style="text-decoration:none;"
+        >
+          <video src="games.mp4" autoplay loop muted playsinline></video>
+          <div class="top-media-placeholder" id="topMediaFallback" style="display:none;">
+            Area Video / GIF Gerak<br />(taruh file di folder yang sama)
+          </div>
+        </a>
+      </div>
 
       <div class="header-title-block">
         <h1>ADD-ON MCPE VPUTRA</h1>
-        <p class="subtitle">Daftar Add-on Minecraft Bedrock — Klik Unduh untuk mendowload add on  NOTE:DOWLOAD VIA MEDIA SHARE</p>
+        <p class="subtitle">Daftar Add-on Minecraft Bedrock — Klik Lihat Add-on untuk detail &amp; unduh  NOTE:DOWLOAD VIA MEDIA SHARE</p>
       </div>
 
       <div class="header-actions">
@@ -509,6 +727,11 @@
         <a class="btn-guide" href="https://link-video-youtube-atau-tiktok-kamu" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-block;">Cara Pasang</a>
       </div>
     </header>
+
+    <div class="warning-box">
+      SEMUA ADD ON BELUM MELEWATI UJI COBA JIKA ADA KESALAHAN/VERSI KADALUARSA SILAHKAN KLIK
+      <a class="warning-link" href="https://discord.gg/J2rM8HGb5" target="_blank" rel="noopener noreferrer">SARAN</a>
+    </div>
 
     <div class="controls">
       <input
@@ -527,6 +750,36 @@
     </footer>
   </div>
 
+  <!-- HALAMAN DETAIL ADD-ON BESAR (FULL-SCREEN) -->
+  <section class="detail-page" id="detailPage" aria-hidden="true">
+    <div class="detail-topbar">
+      <button type="button" class="detail-back-btn" id="detailBackBtn">&larr; Kembali</button>
+      <div class="detail-topbar-title" id="detailTopbarTitle">Detail Add-on</div>
+    </div>
+
+    <div class="detail-inner">
+      <div class="detail-slider" id="detailSlider"></div>
+      <div class="slider-hint" id="sliderHint" style="display:none;">&larr; Geser ke samping untuk melihat gambar lainnya &rarr;</div>
+
+      <div class="detail-card">
+        <h2 class="detail-title" id="detailTitle">Judul Add-on</h2>
+        <p class="detail-desc" id="detailDesc">Deskripsi</p>
+
+        <div class="detail-info-row">
+          <span class="detail-info-label">Versi Add-on</span>
+          <span class="detail-info-val" id="detailAddonVer">-</span>
+        </div>
+
+        <div class="detail-info-row">
+          <span class="detail-info-label">Versi Minecraft Compatible</span>
+          <span class="detail-info-val" id="detailMcVer">-</span>
+        </div>
+
+        <a class="detail-download-btn" id="detailDownloadBtn" href="#" download>Unduh</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Tombol Gulir Atas-Bawah, Discord, dan Saran & Bantuan -->
   <div class="floating-stack">
     <button type="button" class="scroll-btn" id="scrollToggleBtn" title="Gulir ke Bawah" aria-label="Gulir ke Bawah">
@@ -544,12 +797,12 @@
       <span class="discord-label">komunikasi Minecraft disini</span>
       <span class="discord-circle" aria-label="Discord">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418z"/>
         </svg>
       </span>
     </a>
 
-        <a
+    <a
       class="help-widget"
       href="https://discord.gg/J2rM8HGb5"
       target="_blank"
@@ -572,8 +825,11 @@
     // EDIT DAFTAR ADD-ON DI BAWAH INI
     // Taruh file gambar di folder yang sama dengan index.html (misal: addon1.jpg)
     // Ganti linkDownload dengan link unduhan kamu sendiri
+    // Opsional untuk halaman detail:
+    //   gambarSlider: ["foto1.jpg", "foto2.jpg"],
+    //   versiMinecraft: "1.21.x / 26.x"
     // =========================================================================
-          const addonsData = [
+    const addonsData = [
       {
         nama: "Villager News 1.0 Sub Indo",
         kategori: "Alat&fitur",
@@ -582,8 +838,8 @@
         deskripsi: "Add-on Villager News V1.0 SUDAH PAKAI SUB INDONESIA.add-on berfungsi di versi minecraft 26.50, 26.40, 26.0, 1.21.60 DAN DOWLOAD VILLAGER NEWS YANG LAIN(ADD ON INI UNTUK PENERJEMAH BUKAN ADD ON UNTUK MOD VILLAGER)",
         gambar: "vila.jpg",
         linkDownload: "https://www.mediafire.com/file/q01y4kuyq0v1ihh/Villager_News_1.0_Sub_Indo_1.0.mcpack/file?hash=0oSnfLJFcvc6ZKjgajD1ZpBHVNU13mzhqfpV38nNTyRx4zamLVDRXyHWqOyJkvSv&dkey=lk48skr03nq&r=1911"
-      },  
-            {
+      },
+      {
         nama: "Villager News ADD ON(DOWLOAD INI AGAR WORK)",
         kategori: "Alat&fitur",
         versi: "1.0",
@@ -591,8 +847,8 @@
         deskripsi: "DOWLOAD ADD ON INI+ADD ON SUB INDO AGAR MUNCUL TERJEMAHAN",
         gambar: "vila.jpg",
         linkDownload: "https://www.mediafire.com/file/0s7g04ts9xv3l6s/villager-news-vehicle-addon-1.3.0_%25281%2529.mcaddon/file"
-      },  
-     {
+      },
+      {
         nama: "TEXTURE BREATHE",
         kategori: "Shader&Texture",
         versi: "1.0",
@@ -601,7 +857,7 @@
         gambar: "Brt.png",
         linkDownload: "https://www.mediafire.com/file/xizj7sabexf6faq/Breathe+v1.mcaddon/file?dkey=8h8nxscyh6c&r=1608"
       },
-     {
+      {
         nama: "ACTION&STUFF",
         kategori: "Alat&fitur",
         versi: "1.3",
@@ -622,6 +878,18 @@
     const searchInputEl = document.getElementById("searchInput");
     const scrollToggleBtn = document.getElementById("scrollToggleBtn");
 
+    // Elemen Halaman Detail Full-Screen
+    const detailPage = document.getElementById("detailPage");
+    const detailBackBtn = document.getElementById("detailBackBtn");
+    const detailTopbarTitle = document.getElementById("detailTopbarTitle");
+    const detailSlider = document.getElementById("detailSlider");
+    const sliderHint = document.getElementById("sliderHint");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailDesc = document.getElementById("detailDesc");
+    const detailAddonVer = document.getElementById("detailAddonVer");
+    const detailMcVer = document.getElementById("detailMcVer");
+    const detailDownloadBtn = document.getElementById("detailDownloadBtn");
+
     function escapeHtml(text) {
       return String(text || "")
         .replace(/&/g, "&amp;")
@@ -629,6 +897,48 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    function openDetailPage(item) {
+      const images = Array.isArray(item.gambarSlider) && item.gambarSlider.length > 0
+        ? item.gambarSlider
+        : (item.gambar ? [item.gambar] : []);
+
+      if (images.length > 0) {
+        detailSlider.innerHTML = images
+          .map((src) => `<div class="detail-slide"><img src="${escapeHtml(src)}" alt="${escapeHtml(item.nama)}" /></div>`)
+          .join("");
+      } else {
+        detailSlider.innerHTML = `<div class="detail-slide"><span style="font-weight:800; color:#ffffff;">IMG</span></div>`;
+      }
+
+      sliderHint.style.display = images.length > 1 ? "block" : "none";
+      detailSlider.scrollLeft = 0;
+
+      detailTopbarTitle.textContent = item.nama || "Detail Add-on";
+      detailTitle.textContent = item.nama || "-";
+      detailDesc.textContent = item.deskripsi || "-";
+      detailAddonVer.textContent = item.versi || "-";
+      detailMcVer.textContent = item.versiMinecraft || "Cek deskripsi / Minecraft Bedrock";
+      detailDownloadBtn.href = item.linkDownload || "#";
+
+      detailPage.scrollTop = 0;
+      detailPage.classList.add("open");
+      detailPage.setAttribute("aria-hidden", "false");
+      document.body.classList.add("detail-open");
+    }
+
+    function closeDetailPage() {
+      detailPage.classList.remove("open");
+      detailPage.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("detail-open");
+    }
+
+    detailBackBtn.addEventListener("click", closeDetailPage);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && detailPage.classList.contains("open")) {
+        closeDetailPage();
+      }
+    });
 
     function renderCategories() {
       categoryButtonsEl.innerHTML = categories
@@ -672,11 +982,10 @@
           const ukuran = escapeHtml(item.ukuran || "-");
           const deskripsi = escapeHtml(item.deskripsi || "");
           const gambar = escapeHtml(item.gambar || "");
-          const link = escapeHtml(item.linkDownload || "#");
           const fallbackId = `fb-${idx}`;
 
           return `
-            <article class="addon-card">
+            <article class="addon-card" data-idx="${idx}">
               <div class="addon-left">
                 <div class="addon-thumb">
                   ${
@@ -695,11 +1004,26 @@
                   <div class="addon-meta">Ukuran: ${ukuran}</div>
                 </div>
               </div>
-              <a class="btn-download" href="${link}" download>Unduh</a>
+              <button type="button" class="btn-view" data-idx="${idx}">Lihat Add-on</button>
             </article>
           `;
         })
         .join("");
+
+      addonListEl.querySelectorAll(".addon-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.getAttribute("data-idx"));
+          if (filtered[idx]) openDetailPage(filtered[idx]);
+        });
+      });
+
+      addonListEl.querySelectorAll(".btn-view").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute("data-idx"));
+          if (filtered[idx]) openDetailPage(filtered[idx]);
+        });
+      });
     }
 
     scrollToggleBtn.addEventListener("click", () => {
