@@ -685,9 +685,70 @@
         font-size: 21px;
       }
     }
+
+    /* Pengumuman tengah layar (bisa ditutup) */
+    .announce-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .announce-box {
+      background: #ffffff;
+      border: 2px solid #1d4ed8;
+      border-radius: 16px;
+      padding: 22px 18px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    }
+
+    .announce-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .announce-btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .announce-btn:hover {
+      background: #1e40af;
+    }
+    
   </style>
 </head>
 <body id="topPage">
+
+  <!-- Pengumuman tengah layar -->
+  <div class="announce-overlay" id="announcePopup">
+    <div class="announce-box">
+      <div class="announce-text">
+        🚧 PENAMBAHAN ADD ON BESAR BESARAN SEDANG DI PROSES<br />
+        SELESAI TGL 20 JAM 12:00 WIB
+      </div>
+      <button type="button" class="announce-btn" onclick="document.getElementById('announcePopup').style.display='none'">
+        Oke, Lanjut ke Web
+      </button>
+    </div>
+  </div>
+  
   <div class="container">
     <header>
       <div class="header-top">
